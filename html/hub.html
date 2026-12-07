@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>עמוד יישומים — בחירת משחקים</title>
+  <link rel="stylesheet" href="../css/hub.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">FSWD2</div>
+    <nav class="nav-links">
+      <a href="hub.html" class="active">יישומים</a>
+      <a href="profile.html">פרופיל והשוואה</a>
+      <button id="logoutBtn" type="button" class="btn-secondary">התנתקות</button>
+    </nav>
+    <div id="currentUserBadge" class="user-badge">משתמש: אורח</div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>בחירת משחקים והפעלות</h1>
+      <p>שני משחקים זמינים להפעלה כעת, והיתר מסומנים כנמצאים בפיתוח.</p>
+    </section>
+
+    <section aria-label="רשימת משחקים">
+      <div id="gamesGrid" class="games-grid"></div>
+    </section>
+  </main>
+
+  <script src="../js/hub.js"></script>
+</body>
+</html>
