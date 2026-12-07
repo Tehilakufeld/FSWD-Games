@@ -147,7 +147,7 @@ function init() {
     guessHistory = [];
     document.getElementById("submit-guess").addEventListener("click", submitGuess);
     document.addEventListener("keydown", function (event) {
-        if (event.code === "Space" && !isGameOver && !event.repeat) {
+        if (event.code === "Space" && !event.repeat) {
             event.preventDefault();
             submitGuess();
         }
