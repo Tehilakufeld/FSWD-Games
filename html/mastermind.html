@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>בול פגיעה</title>
     <link rel="stylesheet" href="../css/mastermind.css">
 </head>
+
 <body>
     <main class="game-container">
         <h1>בול פגיעה</h1>
@@ -13,9 +15,9 @@
         <!-- אזור הודעות ומצב המשחק -->
         <p id="status" class="status-message">בחרי 4 צבעים כדי להתחיל</p>
 
-        
+
         <section id="history" class="last-guess">
-            
+
         </section>
 
         <!-- שורת הניחוש הנוכחי -->
@@ -42,8 +44,20 @@
             <button type="button" class="color-btn" data-color="purple"></button>
             <button type="button" class="color-btn" data-color="orange"></button>
         </section>
+        <section id="game-over-overlay" class="overlay hidden">
+            <div class="modal-card">
+                <h2 id="game-over-title">aa</h2>
+                <p id="game-over-message">aa</p>
+                <div id="game-over-btn">
+                <button id="modal-restart-btn" type="button">משחק חדש</button>
+                <button id="modal-close-btn" type="button">חזור לעמוד הראשי</button>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <script src="../js/storage.js"></script>
     <script src="../js/mastermind.js"></script>
 </body>
+
 </html>

@@ -94,7 +94,7 @@ h1 {
 }
 
 .peg.white {
-  background-color: #ffffff; /* לבן = פגיעה */
+  background-color: #acabab; /* לבן = פגיעה */
   border-color: #4a554d;
 }
 
@@ -168,6 +168,31 @@ h1 {
 
 .color-btn:hover {
   transform: scale(1.08);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  background-color: #f1eee0;
+  color: #1f2421;
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
 }
 
 /* צבעי הכדורים לפי data-color */

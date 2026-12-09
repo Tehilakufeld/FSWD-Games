@@ -57,11 +57,14 @@ function submitGuess() {
         guess[i] = slots[i].getAttribute("data-color");
     }
     console.log("Guess submitted: ", guess);
-    let { correctPosition, correctColor } = checkGuess([...guess]);
+    let { correctPosition, correctColor, gameWon } = checkGuess([...guess]);
     clearGuess();
 
-    guessHistory.push({ guess, correctPosition, correctColor });
+    // guessHistory.push({ guess, correctPosition, correctColor});
     updateGuessHistory(guess, correctPosition, correctColor);
+    if (gameWon || currAttempts === 10) {
+        handleGameOver(gameWon);
+    }
     console.log(`Correct Position: ${correctPosition}, Correct Color: ${correctColor}`);
 }
 
@@ -88,9 +91,9 @@ function checkGuess(guess) {
     }
     console.log(`Correct Position: ${correctPosition}, Correct Color: ${correctColor}`);
     if (correctPosition === 4) {
-        alert("כל הכבוד! ניחשת את הקוד!");
+        return { correctPosition, correctColor, gameWon: true };
     }
-    return { correctPosition, correctColor };
+    return { correctPosition, correctColor, gameWon: false };
 }
 
 function updateGuessHistory(guess, correctPosition, correctColor) {
@@ -140,11 +143,20 @@ function restartHistory() {
     historyContainer.innerHTML = "";
 }
 
-function init() {
-    console.log("init");
-    code = generateRandomCode();
-    currAttempts = 0;
-    guessHistory = [];
+function handleGameOver(gameWon) {
+    succsessMassage = "ניחשת את הקוד!";
+    failMassage = "לא הצלחת לנחש את הקוד. הקוד היה: " + code.join(", ");
+    document.getElementById("game-over-title").textContent = gameWon ? "כל הכבוד!" : "המשחק נגמר!";
+    document.getElementById("game-over-message").textContent = gameWon ? succsessMassage : failMassage;
+
+    addActivity({
+        game: "Mastermind",
+        result: gameWon ? "Win" : "Lose",
+        attempts: currAttempts
+    });
+    document.getElementById("game-over-overlay").classList.remove("hidden");
+}
+function handleEvents() {
     document.getElementById("submit-guess").addEventListener("click", submitGuess);
     document.addEventListener("keydown", function (event) {
         if (event.code === "Space" && !event.repeat) {
@@ -155,7 +167,6 @@ function init() {
     document.getElementById("clear-guess").addEventListener("click", clearGuess);
     document.getElementById("restart-game").addEventListener("click", () => {
         init();
-        restartHistory();
     });
     let colorBtns = document.getElementsByClassName("color-btn");
     for (let i = 0; i < colorBtns.length; i++) {
@@ -163,7 +174,25 @@ function init() {
     }
     let slots = document.getElementsByClassName("slot");
     for (let i = 0; i < slots.length; i++) {
-        slots[i].addEventListener("click", returnColorToBank);}
+        slots[i].addEventListener("click", returnColorToBank);
+    }
+    document.getElementById("modal-restart-btn").addEventListener("click", () => {
+        init();
+        document.getElementById("game-over-overlay").classList.add("hidden");
+    });
+    document.getElementById("modal-close-btn").addEventListener("click", () => {
+        window.location.href = "../html/hub.html";
+    });
 }
 
+
+function init() {
+    console.log("init");
+    code = generateRandomCode();
+    currAttempts = 0;
+    guessHistory = [];
+    restartHistory();
+}
+
+handleEvents();
 init(); 
