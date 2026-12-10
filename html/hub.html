@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>עמוד יישומים — בחירת משחקים</title>
-  <link rel="stylesheet" href="../css/hub.css" />
+  <title>עולם המשחקים</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/hub.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="../media/logo.svg">
 </head>
+
 <body>
   <header class="topbar">
     <div class="brand">FSWD2</div>
@@ -18,16 +22,29 @@
   </header>
 
   <main class="container">
-    <section class="page-header">
-      <h1>בחירת משחקים והפעלות</h1>
-      <p>שני משחקים זמינים להפעלה כעת, והיתר מסומנים כנמצאים בפיתוח.</p>
+    <section class="bunny-hero" aria-label="סיפור העולם של הארנב">
+      <div class="bunny-hero-content">
+        <span class="story-tag">העולם של הארנב</span>
+        <h1>בחירת משחקים והפעלות</h1>
+        <p>עזרו לארנב לעבור בין אתגרי החשיבה והצבעים בדרך לבית. שני משחקים זמינים להפעלה כעת, והיתר בפיתוח.</p>
+      </div>
+
+      <div class="color-path" aria-hidden="true">
+        <span class="path-ball ball-forest"></span>
+        <span class="path-ball ball-orange"></span>
+        <span class="path-ball ball-yellow"></span>
+        <span class="path-ball ball-pink"></span>
+        <span class="path-house">בית</span>
+      </div>
     </section>
 
     <section aria-label="רשימת משחקים">
       <div id="gamesGrid" class="games-grid"></div>
     </section>
-  </main>
 
+  </main>
+  <script src="../js/storage.js"></script>
   <script src="../js/hub.js"></script>
 </body>
+
 </html>

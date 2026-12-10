@@ -1,25 +1,12 @@
-:root {
-  --bg-page: #f1eee0;
-  --surface: #ffffff;
-  --forest: #004b3e;
-  --forest-dark: #223225;
-  --lime: #b4d738;
-  --sage-border: #d5ddd2;
-  --text-main: #223225;
-  --text-muted: #556358;
-  --shadow: 0 4px 12px rgba(34, 50, 37, 0.08);
-}
-
-* {
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .topbar {
@@ -27,91 +14,177 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 24px;
-  background-color: var(--forest);
-  color: #ffffff;
-  box-shadow: var(--shadow);
+  padding: 12px 24px;
+  background-color: var(--surface);
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(0, 75, 62, 0.14);
+  box-shadow: 0 4px 14px rgba(34, 50, 37, 0.05);
 }
 
 .brand {
   font-weight: 700;
+  font-size: 1.1rem;
   letter-spacing: 0.5px;
+  color: var(--forest);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .nav-links a {
-  color: #ffffff;
+  color: var(--text-main);
   text-decoration: none;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  background-color: var(--bg-page);
 }
 
 .nav-links a.active {
-  background-color: var(--lime);
-  color: var(--forest-dark);
+  background-color: var(--forest);
+  color: var(--surface);
   font-weight: 600;
 }
 
 .user-badge {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   padding: 6px 12px;
   border-radius: 999px;
-  background-color: var(--forest-dark);
+  background-color: var(--bg-page);
+  color: var(--forest);
+  border: 1px solid rgba(0, 75, 62, 0.2);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid rgba(34, 50, 37, 0.25);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-page);
 }
 
 .container {
-  max-width: 1120px;
+  width: 100%;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 28px 20px 48px;
+  padding: 24px 20px 48px;
+  box-sizing: border-box;
 }
 
-.page-header {
+.bunny-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 24px;
   margin-bottom: 24px;
+  border-radius: 18px;
+  background-color: var(--surface);
+  border: 1px solid rgba(0, 75, 62, 0.14);
+  box-shadow: 0 8px 22px rgba(34, 50, 37, 0.06);
 }
 
-.page-header h1 {
+.bunny-hero-content {
+  max-width: 600px;
+}
+
+.story-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--forest);
+  background-color: var(--bg-page);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.bunny-hero h1 {
   margin: 0 0 6px;
-  font-size: 1.75rem;
+  font-size: 1.65rem;
+  color: var(--text-main);
 }
 
-.page-header p {
+.bunny-hero p {
   margin: 0;
+  font-size: 0.95rem;
   color: var(--text-muted);
 }
 
-/* גריד של הרבה ריבועים */
+.color-path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background-color: var(--bg-page);
+}
+
+.path-ball {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ball-forest { background-color: var(--forest); }
+.ball-orange { background-color: var(--orange); }
+.ball-yellow { background-color: var(--highlight); }
+.ball-pink   { background-color: var(--pink); }
+
+.path-house {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--forest);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid rgba(0, 75, 62, 0.18);
+}
+
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 18px;
 }
 
 .game-tile {
-  aspect-ratio: 1 / 1;
+  min-height: 210px;
   background-color: var(--surface);
-  border: 1px solid var(--sage-border);
-  border-radius: 12px;
+  border: 1px solid rgba(0, 75, 62, 0.16);
+  border-radius: 16px;
   padding: 18px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 20px rgba(34, 50, 37, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  gap: 14px;
+  box-sizing: border-box;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .game-tile.active-game:hover {
   transform: translateY(-3px);
-  border-color: var(--forest);
+  box-shadow: 0 12px 26px rgba(34, 50, 37, 0.1);
 }
 
 .game-tile.in-dev {
-  opacity: 0.72;
-  background-color: #f7f6ef;
+  opacity: 0.78;
+  background-color: var(--surface-muted);
 }
 
 .tile-top {
@@ -125,23 +198,24 @@ body {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
+  color: var(--text-main);
 }
 
 .tile-status {
   font-size: 0.75rem;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   white-space: nowrap;
   font-weight: 600;
 }
 
 .status-ready {
-  background-color: var(--lime);
-  color: var(--forest-dark);
+  background-color: var(--highlight);
+  color: var(--text-main);
 }
 
 .status-dev {
-  background-color: #e3e7e1;
+  background-color: var(--badge-muted);
   color: var(--text-muted);
 }
 
@@ -153,33 +227,24 @@ body {
 
 .tile-action {
   width: 100%;
-  padding: 9px 12px;
+  padding: 10px 12px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .btn-play {
-  background-color: var(--forest);
-  color: #ffffff;
+  background-color: var(--orange);
+  color: var(--surface);
 }
 
 .btn-play:hover {
-  background-color: var(--forest-dark);
+  background-color: var(--forest);
 }
 
 .btn-disabled {
-  background-color: #dde2dc;
+  background-color: var(--badge-muted);
   color: var(--text-muted);
   cursor: not-allowed;
-}
-
-.btn-secondary {
-  background-color: transparent;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
 }
