@@ -1,0 +1,208 @@
+.auth-stage {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--bg-page);
+}
+
+.auth-card {
+    position: relative; 
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--surface);
+    border: 1px solid var(--brown);
+    border-radius: 16px;
+    padding: 28px 37px;
+    box-shadow: var(--shadow);
+}
+
+.rabbit-companion {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: -127px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rabbit-companion-img {
+    display: block;
+    width: 135px;
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    filter: drop-shadow(0 8px 14px rgba(34, 50, 37, 0.14));
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.auth-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+    color: #004b3e;
+}
+
+.auth-subtitle {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #4f5e53;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rabbit-img-mobile,.hidden {
+    display: none;
+}
+
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #223225;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5c7;
+    border-radius: 9px;
+    background-color: #faf9f5;
+    color: #223225;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #004b3e;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 75, 62, 0.12);
+}
+
+.form-feedback {
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    background-color: #fdf2f2;
+    border: 1px solid #e7b8b8;
+    color: #8f2424;
+}
+
+.form-feedback.hidden {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.primary-btn {
+    margin-top: 4px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 9px;
+    background-color: #004b3e;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.primary-btn:hover {
+    background-color: #003b31;
+}
+
+.primary-btn:active {
+    transform: scale(0.99);
+}
+
+.switch-mode {
+    margin-top: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: #4f5e53;
+}
+
+.link-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #004b3e;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.link-btn:hover {
+    color: #00352c;
+}
+@media (max-width: 580px) {
+    .auth-stage {
+        /* מקום למעלה כדי שהארנב הבולט לא ייצמד לקצה המסך */
+        padding-top: 110px;
+    }
+
+    .rabbit-img-desktop {
+        display: none;
+    }
+
+    .rabbit-img-mobile {
+        display: block;
+    }
+
+    .rabbit-companion {
+        position: absolute;
+        top: -116px; 
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        inset-inline-start: auto;
+        transform: translateX(-50%);
+        margin: 0;
+        z-index: 3;
+        display: flex;
+        justify-content: center;
+    }
+
+    .rabbit-companion-img {
+        width: 100px;
+        height: auto;
+    }
+
+    .auth-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 100%;
+        padding-top: 20px; /* משאיר אוויר מתחת לארנב לפני הכותרת "ברוכים הבאים" */
+    }
+}

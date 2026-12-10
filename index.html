@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="media/logo.svg">
+</head>
+
+<body>
+    <main class="auth-stage">
+        <section class="auth-card">
+            <aside class="rabbit-companion">
+                <picture>
+                    <img src="media/rabbit.png" alt="" class="rabbit-companion-img rabbit-img-desktop">
+                    <img src="media/rabbit-top.png" alt="" class="rabbit-companion-img rabbit-img-mobile">
+                </picture>
+
+            </aside>
+
+            <header class="auth-header">
+                <h1>ברוכים הבאים</h1>
+                <p id="auth-subtitle" class="auth-subtitle "> התחברו כדי להיכנס לעולם המשחקים שלי</p>
+                <p id="auth-subtitle" class="auth-subtitle hidden"> צרו חשבון חדש כדי להתחיל</p>
+            </header>
+
+            <!-- טופס כניסה (ברירת מחדל) -->
+            <form id="login-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="login-username">שם משתמש</label>
+                    <input type="text" id="login-username" name="username" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">סיסמה</label>
+                    <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+                </div>
+
+                <p id="login-feedback" class="form-feedback hidden" role="alert"></p>
+
+                <button type="submit" class="primary-btn">כניסה</button>
+
+                <div class="switch-mode">
+                    <span>עדיין אין לך חשבון?</span>
+                    <button type="button" id="show-register-btn" class="link-btn">להרשמה</button>
+                </div>
+            </form>
+
+            <!-- טופס הרשמה (מוסתר בהתחלה) -->
+            <form id="register-form" class="auth-form hidden" novalidate>
+                <div class="form-group">
+                    <label for="reg-fullname">שם מלא</label>
+                    <input type="text" id="reg-fullname" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-username">שם משתמש</label>
+                    <input type="text" id="reg-username" name="username" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">אימייל</label>
+                    <input type="email" id="reg-email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">סיסמה</label>
+                    <input type="password" id="reg-password" name="password" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-confirm">אימות סיסמה</label>
+                    <input type="password" id="reg-confirm" name="confirmPassword" autocomplete="new-password" required>
+                </div>
+
+                <p id="register-feedback" class="form-feedback hidden" role="alert"></p>
+
+                <button type="submit" class="primary-btn">יצירת חשבון</button>
+
+                <div class="switch-mode">
+                    <span>יש לך כבר חשבון?</span>
+                    <button type="button" id="show-login-btn" class="link-btn">לכניסה</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
