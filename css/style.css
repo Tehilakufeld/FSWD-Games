@@ -1,0 +1,28 @@
+:root {
+  --bg-page: #faf6ee;
+  --surface: #ffffff;
+  --surface-muted: #f7f6ef;
+  --forest: #004b3e;
+  --pink: #FF5252;
+  --highlight: #ffb717;
+  --orange: #ff7622;
+  --brown: #4e2b1c;
+  --text-main: #223225;
+  --text-muted: #556358;
+  --border-muted: #dde2dc;
+  --badge-muted: #e3e7e1;
+  --shadow: 0 4px 12px rgba(34, 50, 37, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  display: flex;
+}

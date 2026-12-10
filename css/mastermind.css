@@ -1,41 +1,58 @@
-* {
-  box-sizing: border-box;
+:root {
+  --peg-bg: #8f9b93;
+  --black-peg-border: #111513;
+  --black-peg: #1f2421;
+  --white-peg: #cfd4cf;
+  --white-peg-border: #6b766e;
+  --mobile-bg: #fc9658;
+
 }
 
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: #F1EEE0;
-  color: #223225;
-  display: flex;
+  min-height: 100vh;
+  background-image: url(../media/mastermind-bg.png);
+  background-size: cover;
+  background-position: center bottom;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
   justify-content: center;
+  align-items: center;
+  overflow: hidden;
   padding: 24px 16px;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(250, 246, 238, 0.28);
+  pointer-events: none;
+  filter: blur(2.5px);
+  z-index: 0;
+}
+
+body>* {
+  position: relative;
+  z-index: 1;
 }
 
 .game-container {
   width: 100%;
   max-width: 480px;
-  min-height: 560px;
+  min-height: 550px;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
-  border: 1px solid #d5ddd2;
+  background-color: var(--surface);
+  border: 1px solid var(--brown);
   border-radius: 14px;
   padding: 20px;
-  box-shadow: 0 4px 14px rgba(34, 50, 37, 0.08);
+  box-shadow: 0 4px 14px rgba(34, 50, 37, 0.333);
 }
 
 h1 {
   margin: 0 0 8px;
   text-align: center;
-  color: #004b3e;
-}
-
-.status-message {
-  text-align: center;
-  margin: 0 0 18px;
-  font-size: 0.95rem;
-  color: #4f5e53;
+  color: var(--forest);
 }
 
 /* אזור היסטוריית הניחושים */
@@ -49,8 +66,8 @@ h1 {
   overflow-y: auto;
   padding: 12px;
   margin-bottom: 18px;
-  background-color: #f8f7f1;
-  border: 1px solid #e1e6de;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-muted);
   border-radius: 10px;
 }
 
@@ -60,9 +77,9 @@ h1 {
   align-items: center;
   justify-content: space-between;
   padding: 8px 10px;
-  background-color: #ffffff;
+  background-color: var(--surface);
   border-radius: 8px;
-  border: 1px solid #e3e7e1;
+  border: 1px solid var(--badge-muted);
 }
 
 .history-balls {
@@ -79,19 +96,19 @@ h1 {
 
 .color-btn,
 .history-ball,
-.slot[data-color] {
-  background-image: radial-gradient(
-    circle at 30% 25%,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 255, 255, 0.12) 32%,
-    rgba(0, 0, 0, 0.18) 100%
-  );
+.slot[data-color],
+.slot-result {
+  background-image: radial-gradient(circle at 30% 25%,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.12) 32%,
+      rgba(0, 0, 0, 0.18) 100%);
   box-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 0.45),
     inset 0 -3px 6px rgba(0, 0, 0, 0.28),
     0 3px 6px rgba(34, 50, 37, 0.18);
 }
 
+.slot:active,
 .color-btn:active {
   transform: translateY(1px) scale(0.97);
   box-shadow:
@@ -112,15 +129,15 @@ h1 {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  border: 1px solid #8f9b93;
+  border: 1px solid var(--peg-bg);
   background-color: transparent;
 }
 
 
 /* ראש שטוח כהה (בול) */
 .peg.black {
-  background-color: #1f2421;
-  border-color: #111513;
+  background-color: var(--black-peg);
+  border-color: var(--black-peg-border);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.28),
     0 2px 3px rgba(0, 0, 0, 0.28);
@@ -128,15 +145,23 @@ h1 {
 
 /* ראש שטוח בהיר/אפור (פגיעה) */
 .peg.white {
-  background-color: #cfd4cf;
-  border-color: #6b766e;
+  background-color: var(--white-peg);
+  border-color: var(--white-peg-border);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.8),
     0 2px 3px rgba(34, 50, 37, 0.22);
 }
 
 /* שורת הניחוש הנוכחי */
-.bank, .guess {
+.bank{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.guess {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -149,47 +174,62 @@ h1 {
   gap: 10px;
 }
 
-.slot {
+.slot,
+.slot-result {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 2px dashed #9fb0a3;
-  background-color: #f5f5ef;
+  border: 2px dashed var(--white-peg-border);
+  background-color: var(--white-peg);
   cursor: pointer;
 }
 
-.slot.selected {
+.slot.selected,
+.slot-result {
   border-style: solid;
-  border-color: #004b3e;
+  border-color: var(--forest);
 }
 
-.game-over-btn, .game-controls {
+.game-over-btn,
+.game-controls {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   justify-content: center;
+  margin-top: 2px;
 }
+
 #game-over-btn {
+  justify-self: end;
   margin-top: 12px;
 }
 
-.primary-modal-btn, .game-over-btn button, .game-controls button {
+.primary-modal-btn,
+.game-over-btn button,
+.game-controls button {
   padding: 7px 14px;
   border: none;
   border-radius: 8px;
-  background-color: #004b3e;
-  color: #ffffff;
+  background-color: var(--forest);
+  color: var(--surface);
   font-weight: 600;
   cursor: pointer;
 }
+
 .primary-modal-btn {
   display: block;
   margin: 0 auto;
 }
 
-.game-controls button#clear-guess,
-.game-controls button#restart-game {
-  background-color: #e4e8e2;
-  color: #223225;
+#clear-guess {
+  background-color: var(--badge-muted);
+  color: var(--text-main);
+}
+
+#clear-guess:hover,
+#submit-guess:hover,
+.game-over-btn button:hover {
+  background-color: var(--mobile-bg);
+  color: var(--forest);
 }
 
 /* קופת הצבעים */
@@ -198,8 +238,7 @@ h1 {
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid #e1e6de;
+  padding-top: 4px;
 }
 
 .color-btn {
@@ -215,6 +254,20 @@ h1 {
   transform: scale(1.08);
 }
 
+.modal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: var(--surface-muted);
+  color: var(--brown);
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+}
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -228,18 +281,6 @@ h1 {
 .overlay.hidden {
   display: none;
 }
-
-.modal-card {
-  background-color: #f1eee0;
-  color: #1f2421;
-  padding: 24px 32px;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  text-align: center;
-  max-width: 420px;
-  width: 90%;
-}
-
 
 .game-header {
   display: flex;
@@ -260,7 +301,6 @@ h1 {
   gap: 6px;
 }
 
-/* כפתור אייקון אחיד לקישור ולכפתורים */
 .icon-btn {
   position: relative;
   display: inline-flex;
@@ -269,28 +309,33 @@ h1 {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1px solid #d5ddd2;
-  background-color: #f8f7f1;
-  color: #004b3e;
+  border: 1px solid var(--border-muted);
+  background-color: var(--bg-page);
+  color: var(--forest);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
 }
 
 .icon-btn:hover {
-  background-color: #e9ede6;
+  background-color: var(--badge-muted);
   box-shadow: 0 2px 6px rgba(34, 50, 37, 0.1);
 }
 
-/* בועית Tooltip מתחת לכפתור */
+.icon-btn:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* tooltip */
 .icon-btn::after {
   content: attr(data-tooltip);
   position: absolute;
   top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%) translateY(-4px);
-  background-color: #223225;
-  color: #f1eee0;
+  background-color: var(--text-muted);
+  color: var(--surface-muted);
   font-size: 0.78rem;
   font-weight: 500;
   white-space: nowrap;
@@ -310,10 +355,11 @@ h1 {
 .instructions-card h2 {
   margin-top: 0;
   text-align: center;
-  color: #004b3e;
+  color: var(--forest);
 }
 
 .instructions-list {
+  list-style: none;
   margin: 0 0 18px;
   padding-right: 18px;
   display: flex;
@@ -321,14 +367,52 @@ h1 {
   gap: 8px;
   font-size: 0.92rem;
   line-height: 1.45;
-  color: #223225;
+  color: var(--text-main);
+}
+
+#instructions-close-btn {
+  background-color: var(--orange);
+}
+
+#instructions-close-btn:hover {
+  background-color: var(--forest);
+  color: var(--orange);
 }
 
 
 /* צבעי הכדורים לפי data-color */
-[data-color="red"]    { background-color: red; }
-[data-color="blue"]   { background-color: blue; }
-[data-color="green"]  { background-color: green; }
-[data-color="yellow"] { background-color: yellow; }
-[data-color="purple"] { background-color: purple; }
-[data-color="orange"] { background-color: orange; }
+[data-color="red"] {
+  background-color: red;
+}
+
+[data-color="blue"] {
+  background-color: blue;
+}
+
+[data-color="green"] {
+  background-color: green;
+}
+
+[data-color="yellow"] {
+  background-color: yellow;
+}
+
+[data-color="purple"] {
+  background-color: purple;
+}
+
+[data-color="orange"] {
+  background-color: orange;
+}
+
+
+@media (max-width: 580px) {
+  /* body {
+    background-color: var(--mobile-bg);
+    background-image: none;
+  } */
+
+  .game-container {
+    min-height: auto;
+  }
+}

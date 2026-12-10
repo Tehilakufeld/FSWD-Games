@@ -1,6 +1,8 @@
 const COLORS_KIT = ["red", "green", "blue", "yellow", "purple", "orange"];
+const MAX_ATTEPMTS = 2;
 let currAttempts = 0;
 let code;
+const slots = document.getElementsByClassName("slot");
 
 function generateRandomCode() {
     let code = [];
@@ -12,7 +14,6 @@ function generateRandomCode() {
 }
 
 function clearGuess() {
-    let slots = document.getElementsByClassName("slot");
     for (let i = 0; i < slots.length; i++) {
         slots[i].removeAttribute("data-color");
         slots[i].classList.remove("selected");
@@ -22,7 +23,6 @@ function clearGuess() {
 
 function chooseColor(event) {
     let selectedColor = event.target.getAttribute("data-color");
-    let slots = document.getElementsByClassName("slot");
     for (let i = 0; i < slots.length; i++) {
         if (!slots[i].getAttribute("data-color")) {
             slots[i].setAttribute("data-color", selectedColor);
@@ -42,16 +42,10 @@ function returnColorToBank(event) {
 }
 
 function submitGuess() {
-    console.log("submitGuess called");
-    if (currAttempts === 10) {
-        alert("המשחק נגמר!");
-        return;
-    }
     let guess = [];
-    let slots = document.getElementsByClassName("slot");
+
     for (let i = 0; i < slots.length; i++) {
         if (!slots[i].getAttribute("data-color")) {
-            alert("הניחוש שלך חייב להכיל 4 צבעים");
             return;
         }
         guess[i] = slots[i].getAttribute("data-color");
@@ -62,15 +56,13 @@ function submitGuess() {
     playSubmitSound();
     updateGuessHistory(guess, correctPosition, correctColor);
 
-    if (gameWon || currAttempts === 10) {
+    if (gameWon || currAttempts === MAX_ATTEPMTS) {
         handleGameOver(gameWon);
     }
 }
 
 
 function checkGuess(guess) {
-    console.log("checkGuess called");
-    console.log("Current code: ", code);
     currAttempts++;
     let correctPosition = 0;
     let correctColor = 0;
@@ -88,7 +80,6 @@ function checkGuess(guess) {
             codeCopy[codeCopy.indexOf(guess[i])] = null; // Mark as counted
         }
     }
-    console.log(`Correct Position: ${correctPosition}, Correct Color: ${correctColor}`);
     if (correctPosition === 4) {
         return { correctPosition, correctColor, gameWon: true };
     }
@@ -96,7 +87,6 @@ function checkGuess(guess) {
 }
 
 function updateGuessHistory(guess, correctPosition, correctColor) {
-    console.log("updateGuessHistory called");
     let historyContainer = document.getElementById("history");
     let guessElement = document.createElement("div");
     guessElement.classList.add("history-row");
@@ -143,9 +133,16 @@ function restartHistory() {
 
 function handleGameOver(gameWon) {
     succsessMassage = "ניחשת את הקוד!";
-    failMassage = "לא הצלחת לנחש את הקוד. הקוד היה: " + code.join(", ");
+    failMassage = "לא הצלחת לנחש את הקוד. הקוד היה:";
     document.getElementById("game-over-title").textContent = gameWon ? "כל הכבוד!" : "המשחק נגמר!";
     document.getElementById("game-over-message").textContent = gameWon ? succsessMassage : failMassage;
+    if (!gameWon) {
+        let resultSlots = document.getElementsByClassName("slot-result");
+        for (let i = 0; i < 4; i++) {
+            resultSlots[i].setAttribute("data-color", code[i]);
+        }
+        document.getElementById("result-code").classList.remove("hidden");
+    }
     gameWon ? playWinSound() : playLoseSound();
     addActivity({
         game: "Mastermind",
@@ -170,97 +167,36 @@ function handleEvents() {
     });
     document.getElementById("clear-guess").addEventListener("click", clearGuess);
     document.getElementById("restart-game").addEventListener("click", () => {
-        init();
+        startGame();
     });
     let colorBtns = document.getElementsByClassName("color-btn");
     for (let i = 0; i < colorBtns.length; i++) {
         colorBtns[i].addEventListener("click", chooseColor);
     }
-    let slots = document.getElementsByClassName("slot");
     for (let i = 0; i < slots.length; i++) {
         slots[i].addEventListener("click", returnColorToBank);
     }
     document.getElementById("modal-restart-btn").addEventListener("click", () => {
-        init();
+        startGame();
         document.getElementById("game-over-overlay").classList.add("hidden");
     });
 }
 
 
-function init() {
-    console.log("init");
+function startGame() {
+    console.log("startGame");
     code = generateRandomCode();
+    console.log("Current code: ", code);
     currAttempts = 0;
     restartHistory();
     clearGuess();
 }
 
 
-let audioCtx = null;
-
-function getAudioContext() {
-    if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-        }
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => { });
-    }
-    return audioCtx;
+function init() {
+    handleEvents();
+    startGame();
+    document.getElementById("instructions-overlay").classList.remove("hidden");
 }
 
-function playTone(freq, duration = 0.08, type = "sine", volume = 0.08, delay = 0) {
-    try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-
-        const startTime = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, startTime);
-
-        gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.02);
-    } catch {
-    }
-}
-
-function playSelectSound() {
-    playTone(520, 0.06, "sine", 0.06);
-}
-
-function playClearSound() {
-    playTone(340, 0.07, "triangle", 0.05);
-}
-
-function playSubmitSound() {
-    playTone(440, 0.07, "triangle", 0.07, 0);
-    playTone(587, 0.08, "triangle", 0.07, 0.06);
-}
-
-function playWinSound() {
-    playTone(523.25, 0.11, "triangle", 0.08, 0);
-    playTone(659.25, 0.11, "triangle", 0.08, 0.1);
-    playTone(783.99, 0.18, "triangle", 0.09, 0.2);
-}
-
-function playLoseSound() {
-    playTone(330, 0.14, "sawtooth", 0.05, 0);
-    playTone(246.94, 0.2, "sawtooth", 0.05, 0.12);
-}
-
-
-handleEvents();
 init();
-document.getElementById("instructions-overlay").classList.remove("hidden");

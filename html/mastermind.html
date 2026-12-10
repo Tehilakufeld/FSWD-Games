@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>בול פגיעה</title>
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/mastermind.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../media/logo.svg">
 </head>
 
 <body>
@@ -42,15 +44,16 @@
         </header>
         <section id="instructions-overlay" class="overlay hidden">
             <div class="modal-card instructions-card">
-                <h2>הוראות המשחק</h2>
+                <h2>איך משחקים? 🥕</h2>
                 <ul class="instructions-list">
-                    <li>המחשב בוחר רצף סודי של <strong>4 צבעים</strong> (יכולים להיות צבעים חוזרים).</li>
-                    <li>בחרי 4 צבעים ולחצי על <strong>נחש</strong> (או על מקש הרווח).</li>
-                    <li><strong>פין שחור (בול):</strong> צבע נכון במקום הנכון.</li>
-                    <li><strong>פין בהיר (פגיעה):</strong> צבע נכון במקום הלא נכון.</li>
-                    <li>לרשותך עד <strong>10 ניסיונות</strong> לפצח את הקוד.</li>
+                    <li>הארנב הכין קוד סודי של <strong>4 צבעים</strong> (צבעים יכולים לחזור על עצמם.)</li>
+                    <li>בחרו 4 כדורים ולחצו על <strong>נחש</strong> (או הקישו <strong>רווח</strong>) כדי לשלוח ניחוש.
+                    </li>
+                    <li><strong>בול:</strong> צבע נכון בדיוק במיקום הנכון.</li>
+                    <li><strong>פגיעה:</strong> צבע שמופיע בקוד, אבל במיקום אחר.</li>
+                    <li>יש לך עד <strong>10 ניסיונות</strong> לפצח את הקוד ולהגיע לבית.</li>
                 </ul>
-                <button id="instructions-close-btn" type="button" class="primary-modal-btn">הבנתי</button>
+                <button id="instructions-close-btn" type="button" class="primary-modal-btn">בוא נתחיל</button>
             </div>
         </section>
 
@@ -91,6 +94,12 @@
             <div class="modal-card">
                 <h2 id="game-over-title">aa</h2>
                 <p id="game-over-message">aa</p>
+                <div id="result-code" class="result-code hidden">
+                    <button type="button" class="slot-result"></button>
+                    <button type="button" class="slot-result"></button>
+                    <button type="button" class="slot-result"></button>
+                    <button type="button" class="slot-result"></button>
+                </div>
                 <div id="game-over-btn" class="game-over-btn">
                     <button id="modal-restart-btn" type="button">משחק חדש</button>
                     <a href="hub.html">
@@ -102,6 +111,7 @@
     </main>
 
     <script src="../js/storage.js"></script>
+    <script src="../js/sounds.js"></script>
     <script src="../js/mastermind.js"></script>
 </body>
 
