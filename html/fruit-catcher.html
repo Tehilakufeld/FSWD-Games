@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סל פירות - תופס הפירות</title>
+    <link rel="stylesheet" href="../css/fruit-catcher.css">
+</head>
+<body>
+    <!-- סרגל עליון: ניווט חזרה, כותרת, נתוני משחק וכפתור הוראות -->
+    <header class="game-header">
+        <a href="hub.html" class="nav-btn">חזרה ללובי</a>
+        <h1>סל פירות 🧺</h1>
+        <div class="header-actions">
+            <button id="instructions-button" type="button" class="action-btn">הוראות</button>
+            <button id="restart-game" type="button" class="action-btn">משחק חדש</button>
+        </div>
+    </header>
+
+    <!-- סרגל סטטיסטיקות ורמת קושי דינמית -->
+    <section class="status-bar">
+        <div class="stat-box">ניקוד: <span id="score-display">0</span></div>
+        <div class="stat-box">חיים: <span id="lives-display">❤️❤️❤️</span></div>
+        <div class="stat-box">פירות שהוחמצו: <span id="missed-display">0/5</span></div>
+        <div class="stat-box">רמת קושי: <span id="difficulty-display">קל</span></div>
+        <div class="stat-box">שיא אישי: <span id="high-score-display">0</span></div>
+    </section>
+
+    <!-- זירת המשחק הראשית (עבודה ישירה מול ה-DOM) -->
+    <main class="game-wrapper">
+        <div id="game-board" class="game-board">
+            <!-- הסל של השחקן -->
+            <div id="basket" class="basket" aria-label="סל פירות">🧺</div>
+        </div>
+        <p class="controls-hint">הזיזו את הסל עם חצי המקלדת ⬅️ ➡️ או עם העכבר בתוך המסך</p>
+    </main>
+
+    <!-- חלונית הוראות קופצת -->
+    <div id="instructions-overlay" class="overlay">
+        <div class="modal">
+            <h2>איך משחקים בסל פירות?</h2>
+            <ul class="instructions-list">
+                <li>הזיזו את הסל ימינה ושמאלה בעזרת <strong>חיצי המקלדת</strong> או <strong>העכבר</strong>.</li>
+                <li>תפסו פירות טריים (🍎🍌🍓🍇🍊) לתוך הסל (+10 נקודות).</li>
+                <li>תפסו כוכב זהב (⭐) לבונוס של +25 נקודות!</li>
+                <li><strong>התקדמות ברמות:</strong> המשחק מתחיל ברמה <strong>קלה</strong>, ועולה אוטומטית ל<strong>בינוני</strong> (מ-100 נק') ול<strong>קשה</strong> (מ-250 נק') — עם יותר פירות ומהירות גבוהה יותר!</li>
+                <li><strong>תנאי פסילה:</strong> פגיעה ב-3 פצצות (💣) או החמצה של 5 פירות תסיים את המשחק.</li>
+            </ul>
+            <button id="start-game-btn" type="button" class="primary-btn">התחל משחק!</button>
+        </div>
+    </div>
+
+    <!-- חלונית סיום משחק -->
+    <div id="game-over-overlay" class="overlay hidden">
+        <div class="modal">
+            <h2 id="game-over-title">המשחק נגמר!</h2>
+            <p id="game-over-message"></p>
+            <div class="modal-buttons">
+                <button id="modal-restart-btn" type="button" class="primary-btn">שחק שוב</button>
+                <a href="hub.html" class="secondary-btn">חזרה ללובי</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/fruit-catcher.js"></script>
+</body>
+</html>
