@@ -9,7 +9,7 @@
 }
 
 .auth-card {
-    position: relative; 
+    position: relative;
     width: 100%;
     max-width: 420px;
     background-color: var(--surface);
@@ -41,6 +41,8 @@
     border: none;
     box-shadow: none;
     filter: drop-shadow(0 8px 14px rgba(34, 50, 37, 0.14));
+    animation: rabbitHop 3.2s ease-in-out infinite;
+    transform-origin: bottom center;
 }
 
 .auth-header {
@@ -66,7 +68,8 @@
     gap: 14px;
 }
 
-.rabbit-img-mobile,.hidden {
+.rabbit-img-mobile,
+.hidden {
     display: none;
 }
 
@@ -165,6 +168,7 @@
 .link-btn:hover {
     color: #00352c;
 }
+
 @media (max-width: 580px) {
     .auth-stage {
         /* מקום למעלה כדי שהארנב הבולט לא ייצמד לקצה המסך */
@@ -181,7 +185,7 @@
 
     .rabbit-companion {
         position: absolute;
-        top: -116px; 
+        top: -116px;
         bottom: auto;
         left: 50%;
         right: auto;
@@ -196,6 +200,7 @@
     .rabbit-companion-img {
         width: 100px;
         height: auto;
+        animation: none;
     }
 
     .auth-card {
@@ -203,6 +208,26 @@
         z-index: 1;
         width: 100%;
         max-width: 100%;
-        padding-top: 20px; /* משאיר אוויר מתחת לארנב לפני הכותרת "ברוכים הבאים" */
+        padding-top: 20px;
+        /* משאיר אוויר מתחת לארנב לפני הכותרת "ברוכים הבאים" */
+    }
+}
+
+@keyframes rabbitHop {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(-1.5deg);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .rabbit-companion-img {
+        animation: none;
     }
 }

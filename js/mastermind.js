@@ -1,5 +1,5 @@
 const COLORS_KIT = ["red", "green", "blue", "yellow", "purple", "orange"];
-const MAX_ATTEPMTS = 10;
+const MAX_ATTEPMTS = 2;
 let currAttempts = 0;
 let code;
 const slots = document.getElementsByClassName("slot");
@@ -143,12 +143,22 @@ function handleGameOver(gameWon) {
         }
         document.getElementById("result-code").classList.remove("hidden");
     }
+    else {
+        const resultSlots = document.getElementsByClassName("slot-result");
+        for (let i = 0; i < resultSlots.length; i++) {
+            resultSlots[i].removeAttribute("data-color");
+        }
+        document.getElementById("result-code").classList.add("hidden");
+    }
     gameWon ? playWinSound() : playLoseSound();
+    const calculatedScore = gameWon ? (11 - currAttempts) * 10 : 0;
     addActivity({
         game: "Mastermind",
-        result: gameWon ? "Win" : "Lose",
-        attempts: currAttempts
+        details: currAttempts,
+        score: calculatedScore,
+        result: gameWon ? "ניצחון" : "הפסד"
     });
+
     document.getElementById("game-over-overlay").classList.remove("hidden");
 }
 function handleEvents() {

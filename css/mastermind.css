@@ -9,13 +9,10 @@
 }
 
 body {
-  min-height: 100vh;
-  background-image: url(../media/mastermind-bg.png);
-  background-size: cover;
+  background-image: url("../media/mastermind-bg.png");
   background-position: center bottom;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
   justify-content: center;
-  align-items: center;
   overflow: hidden;
   padding: 24px 16px;
 }
@@ -189,8 +186,9 @@ h1 {
   border-style: solid;
   border-color: var(--forest);
 }
-
-.game-over-btn,
+.result-code.hidden{
+  visibility: hidden;
+}
 .game-controls {
   display: flex;
   gap: 10px;
@@ -198,13 +196,6 @@ h1 {
   margin-top: 2px;
 }
 
-#game-over-btn {
-  justify-self: end;
-  margin-top: 12px;
-}
-
-.primary-modal-btn,
-.game-over-btn button,
 .game-controls button {
   padding: 7px 14px;
   border: none;
@@ -215,19 +206,13 @@ h1 {
   cursor: pointer;
 }
 
-.primary-modal-btn {
-  display: block;
-  margin: 0 auto;
-}
-
 #clear-guess {
   background-color: var(--badge-muted);
   color: var(--text-main);
 }
 
 #clear-guess:hover,
-#submit-guess:hover,
-.game-over-btn button:hover {
+#submit-guess:hover {
   background-color: var(--mobile-bg);
   color: var(--forest);
 }
@@ -254,121 +239,6 @@ h1 {
   transform: scale(1.08);
 }
 
-.modal-card {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  background-color: var(--surface-muted);
-  color: var(--brown);
-  padding: 24px 32px;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  text-align: center;
-  max-width: 420px;
-  width: 90%;
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.55);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.overlay.hidden {
-  display: none;
-}
-
-.game-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.game-header h1 {
-  margin: 0;
-  font-size: 1.65rem;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.icon-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid var(--border-muted);
-  background-color: var(--bg-page);
-  color: var(--forest);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-}
-
-.icon-btn:hover {
-  background-color: var(--badge-muted);
-  box-shadow: 0 2px 6px rgba(34, 50, 37, 0.1);
-}
-
-.icon-btn:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* tooltip */
-.icon-btn::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%) translateY(-4px);
-  background-color: var(--text-muted);
-  color: var(--surface-muted);
-  font-size: 0.78rem;
-  font-weight: 500;
-  white-space: nowrap;
-  padding: 4px 8px;
-  border-radius: 6px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  z-index: 20;
-}
-
-.instructions-card {
-  text-align: right;
-}
-
-.instructions-card h2 {
-  margin-top: 0;
-  text-align: center;
-  color: var(--forest);
-}
-
-.instructions-list {
-  list-style: none;
-  margin: 0 0 18px;
-  padding-right: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: var(--text-main);
-}
 
 #instructions-close-btn {
   background-color: var(--orange);

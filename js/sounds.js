@@ -61,3 +61,21 @@ function playLoseSound() {
     playTone(330, 0.14, "sawtooth", 0.05, 0);
     playTone(246.94, 0.2, "sawtooth", 0.05, 0.12);
 }
+
+function playCatchSound(isBonus) {
+    playTone(isBonus ? 780 : 540, 0.1, "sine", 0.06);
+}
+
+function playLevelUpSound() {
+    playTone(523.25, 0.1, "triangle", 0.07, 0);
+    playTone(659.25, 0.1, "triangle", 0.07, 0.08);
+    playTone(783.99, 0.14, "triangle", 0.07, 0.16);
+}
+
+function playMissSound() {
+    playTone(240, 0.15, "triangle", 0.05);
+}
+
+function playBoomSound() {
+    playTone(140, 0.25, "sawtooth", 0.08);
+}

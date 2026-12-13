@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>העולם של הארנב - בחירת משחקים</title>
+    <title>העולם הקסום של הארנבים</title>
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/hub.css">
+    <link rel="icon" type="image/svg+xml" href="../media/logo.svg">
 </head>
 <body>
     <!-- סרגל עליון -->
@@ -19,36 +21,40 @@
         </div>
     </nav>
 
-    <!-- באנר פתיחה חגיגי עם דמות הארנב -->
+    <!-- באנר פתיחה עם דמות הארנב -->
     <header class="hero-banner">
         <div class="hero-content">
-            <span class="hero-tag">מרכז המשחקים והאתגרים</span>
-            <h1>בחירת משחקים והפעלות</h1>
-            <p>עזרו לארנב לעבור בין אתגרי החשיבה והתגובה בדרך הביתה! שני משחקים פעילים זמינים כעת, והיתר בפיתוח.</p>
+            <span class="hero-tag">הדרך שלי הביתה</span>
+            <h1>מוכנים לצאת לדרך?</h1>
+            <p>אני מנסה לחזור הביתה, ובדרך מחכים לי אתגרי זריזות וחשיבה. בחרו משחק ותעזרו לי לעבור אותם — עוד הרפתקאות בדרך!</p>
         </div>
         <div class="hero-image-wrapper">
-            <img src="../media/rabbit.png" alt="הארנב" class="hero-rabbit">
+            <img src="../media/rabbit-game.png" alt="הארנב" class="hero-rabbit">
         </div>
     </header>
 
-    <!-- אזור כרטיסיות המשחקים עם ארנב מציץ מלמעלה -->
+    <!-- רשת כרטיסיות המשחקים -->
     <main class="games-section">
-        <div class="peeking-rabbit-wrapper">
-            <img src="../media/rabbit-top.png" alt="ארנב מציץ" class="peeking-rabbit">
-        </div>
         <div id="gamesGrid" class="games-grid"></div>
     </main>
 
-    <!-- אזור היסטוריית פעילויות, ניקוד עבר ושיאים (שלי ושל אחרים) -->
+    <!-- לוח תוצאות, שיאים והיסטוריית פעילויות -->
     <section class="history-section">
         <div class="history-header">
             <div>
-                <h2>לוח תוצאות ופעילויות עבר 🏆</h2>
+                <h2>לוח תוצאות ופעילויות עבר</h2>
                 <p>מעקב אחר ההישגים שלך ושל שאר השחקנים באתר</p>
             </div>
-            <div class="filter-buttons">
-                <button id="filterAllBtn" type="button" class="filter-btn active">כל השחקנים</button>
-                <button id="filterMineBtn" type="button" class="filter-btn">הפעילויות שלי</button>
+            <div class="filters-bar">
+                <div class="filter-group" aria-label="סינון לפי שחקן">
+                    <button id="filterAllBtn" type="button" class="filter-btn active">כל השחקנים</button>
+                    <button id="filterMineBtn" type="button" class="filter-btn">הפעילויות שלי</button>
+                </div>
+                <select id="gameFilterSelect" class="game-filter-select" aria-label="סינון לפי משחק">
+                    <option value="all">כל המשחקים</option>
+                    <option value="FruitCatcher">תפיסת אוכל לארנב</option>
+                    <option value="Mastermind">בול פגיעה</option>
+                </select>
             </div>
         </div>
 
@@ -66,6 +72,10 @@
                 <span class="summary-label">ניקוד מצטבר שלי</span>
                 <strong id="myTotalScore" class="summary-value">0</strong>
             </div>
+            <div class="summary-card">
+                <span class="summary-label">ניצחונות / הצלחות</span>
+                <strong id="myWinsCount" class="summary-value">0</strong>
+            </div>
         </div>
 
         <!-- טבלת היסטוריית משחקים -->
@@ -81,9 +91,7 @@
                         <th>תאריך ושעה</th>
                     </tr>
                 </thead>
-                <tbody id="activitiesTableBody">
-                    <!-- השורות נטענות דינמית דרך hub.js -->
-                </tbody>
+                <tbody id="activitiesTableBody"></tbody>
             </table>
         </div>
     </section>

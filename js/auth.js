@@ -80,7 +80,7 @@ function handleLoginSubmit(event) {
     user.failedAttempts = 0;
     user.lockUntil = null;
     saveUsers(users);
-    setSessionCookie(user.username);
+    setSessionUsername(user.username);
     window.location.href = HUB_URL;
 }
 
@@ -138,7 +138,7 @@ function handleRegisterSubmit(event) {
 
     users.push(newUser);
     saveUsers(users);
-    setSessionCookie(newUser.username);
+    setSessionUsername(newUser.username);
     window.location.href = HUB_URL;
 }
 

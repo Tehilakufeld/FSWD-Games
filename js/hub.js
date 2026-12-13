@@ -1,21 +1,21 @@
 /**
  * עמוד היישומים (Hub):
- * מציג את רשת המשחקים, מזהה את המשתמש המחובר מה-Cookie/Storage,
+ * מציג את רשת המשחקים, מזהה את המשתמש המחובר מ-storage.js,
  * ומציג סטטיסטיקות אישיות וטבלת פעילויות עבר של המשתמש ושל אחרים.
  */
 
 const GAMES = [
-{
+  {
     id: "fruit-catcher",
-    title: "תפיסת אוכל לארנב",
-    desc: "משחק תנועה ורמות קושי — עזרו לארנב לתפוס גזרים ולהתחמק משועלים.",
+    title: "ארוחת גזר",
+    desc: "אני רעב! עזרו לי לתפוס כמה שיותר גזרים טעימים ולהתחמק מהשועלים שבדרך.",
     status: "active",
     url: "fruit-catcher.html"
   },
   {
     id: "bulls-cows",
     title: "בול פגיעה",
-    desc: "משחק לוגיקה עם היסטוריה וחיוויים משתנים.",
+    desc: "צריך לפצח קוד סודי כדי להמשיך הלאה — בואו נחשוב יחד ונשתמש ברמזים.",
     status: "active",
     url: "mastermind.html"
   },
@@ -32,31 +32,27 @@ const GAMES = [
 ];
 
 const GAME_DISPLAY_NAMES = {
-  FruitCatcher: "תפיסת אוכל לארנב 🐰",
-  Mastermind: "בול פגיעה 🎯",
-  BullsAndCows: "בול פגיעה 🎯"
+  FruitCatcher: "תפיסת אוכל לארנב",
+  Mastermind: "בול פגיעה",
+  BullsAndCows: "בול פגיעה"
 };
 
-let currentFilter = "all"; // "all" | "mine"
+let currentPlayerFilter = "all"; // "all" | "mine"
+let currentGameFilter = "all";   // "all" | "FruitCatcher" | "Mastermind"
 
-/**
- * מחזיר את שם המשתמש המחובר (בודק תחילה ב-Cookie דרך storage.js ולאחר מכן ב-localStorage)
- */
 function getActiveUsername() {
   if (typeof getCurrentUsername === "function") {
-    const cookieUser = getCurrentUsername();
-    if (cookieUser && cookieUser !== "Guest") {
-      return cookieUser;
+    const storedUser = getCurrentUsername();
+    if (storedUser && storedUser !== "Guest") {
+      return storedUser;
     }
   }
-  const lsUser = localStorage.getItem("fswd2_currentUser");
-  return lsUser && lsUser.trim() !== "" ? lsUser : "אורח";
+  return "אורח";
 }
 
 function renderUserBadge() {
   const badge = document.getElementById("currentUserBadge");
-  const username = getActiveUsername();
-  badge.textContent = `משתמש: ${username}`;
+  badge.textContent = `משתמש: ${getActiveUsername()}`;
 }
 
 function renderGamesGrid() {
@@ -90,7 +86,7 @@ function renderGamesGrid() {
     btn.type = "button";
     btn.className = `tile-action ${isActive ? "btn-play" : "btn-disabled"}`;
     btn.disabled = !isActive;
-    btn.textContent = isActive ? "הפעל משחק" : "עדיין בפיתוח";
+    btn.textContent = isActive ? "בואו נשחק!" : "עדיין בפיתוח";
 
     if (isActive && game.url) {
       btn.addEventListener("click", () => {
@@ -103,9 +99,6 @@ function renderGamesGrid() {
   });
 }
 
-/**
- * מעצב מחרוזת תאריך ISO לתצוגה ברורה בעברית
- */
 function formatActivityDate(isoString) {
   if (!isoString) return "-";
   const date = new Date(isoString);
@@ -119,19 +112,42 @@ function formatActivityDate(isoString) {
   });
 }
 
-/**
- * מציג את נתוני הסיכום של המשתמש הנוכחי ואת טבלת הפעילויות (שלו ושל אחרים)
- */
+function formatActivityDetails(act) {
+  if (act.details) return act.details;
+  if (act.difficulty) return `רמה: ${act.difficulty}`;
+  if (typeof act.attempts === "number") return `${act.attempts} ניסיונות`;
+  return "-";
+}
+
+function normalizeResultText(result) {
+  if (!result) return { text: "הושלם", type: "neutral" };
+  const val = String(result).toLowerCase();
+  if (val === "win" || val === "ניצחון") {
+    return { text: "ניצחון", type: "win" };
+  }
+  if (val === "lose" || val === "הפסד" || val === "פסילה") {
+    return { text: result === "פסילה" ? "פסילה" : "הפסד", type: "lose" };
+  }
+  return { text: result, type: "neutral" };
+}
+
 function renderActivitiesSection() {
   const tableBody = document.getElementById("activitiesTableBody");
-  const allActivities = typeof loadFromStorage === "function"
+  const rawActivities = typeof loadFromStorage === "function"
     ? loadFromStorage(ACTIVITIES_KEY, [])
     : [];
 
+  // מיון כרונולוגי מהחדש לישן
+  const sortedActivities = rawActivities.slice().sort((a, b) => {
+    const timeA = a.date ? new Date(a.date).getTime() : 0;
+    const timeB = b.date ? new Date(b.date).getTime() : 0;
+    return timeB - timeA;
+  });
+
   const activeUser = getActiveUsername();
 
-  // חישוב סטטיסטיקות למשתמש המחובר
-  const myActivities = allActivities.filter(
+  // סטטיסטיקות אישיות למשתמש הנוכחי
+  const myActivities = sortedActivities.filter(
     (act) => act.username && act.username.toLowerCase() === activeUser.toLowerCase()
   );
 
@@ -139,14 +155,27 @@ function renderActivitiesSection() {
     .map((act) => Number(act.score))
     .filter((num) => !Number.isNaN(num));
 
+  const myWins = myActivities.filter((act) => {
+    const res = String(act.result || "").toLowerCase();
+    return res === "win" || res === "ניצחון" || (act.game === "FruitCatcher" && Number(act.score) > 0);
+  });
+
   document.getElementById("myGamesCount").textContent = myActivities.length;
   document.getElementById("myBestScore").textContent = myScores.length > 0 ? Math.max(...myScores) : 0;
   document.getElementById("myTotalScore").textContent = myScores.reduce((sum, val) => sum + val, 0);
+  document.getElementById("myWinsCount").textContent = myWins.length;
 
-  // סינון התצוגה לפי הכפתור הנבחר והצגה מהחדש לישן
-  const visibleActivities = (currentFilter === "mine" ? myActivities : allActivities)
-    .slice()
-    .reverse();
+  // סינון משולב לפי שחקן ולפי משחק
+  const visibleActivities = sortedActivities.filter((act) => {
+    const matchesUser = currentPlayerFilter === "all" ||
+      (act.username && act.username.toLowerCase() === activeUser.toLowerCase());
+
+    const matchesGame = currentGameFilter === "all" ||
+      act.game === currentGameFilter ||
+      (currentGameFilter === "Mastermind" && act.game === "BullsAndCows");
+
+    return matchesUser && matchesGame;
+  });
 
   tableBody.innerHTML = "";
 
@@ -155,9 +184,7 @@ function renderActivitiesSection() {
     const emptyCell = document.createElement("td");
     emptyCell.colSpan = 6;
     emptyCell.className = "empty-row";
-    emptyCell.textContent = currentFilter === "mine"
-      ? "עדיין לא נרשמו לך משחקים. שחקי באחד המשחקים למעלה כדי לראות כאן את התוצאות!"
-      : "עדיין לא נרשמו פעילויות במערכת.";
+    emptyCell.textContent = "לא שיחקת עדיין. אתה יכול לרווווווווץ לשם עכשיו";
     emptyRow.appendChild(emptyCell);
     tableBody.appendChild(emptyRow);
     return;
@@ -171,21 +198,33 @@ function renderActivitiesSection() {
     }
 
     const userCell = document.createElement("td");
-    userCell.textContent = isCurrentUser ? `${act.username} (אני)` : (act.username || "אורח");
+    userCell.textContent = act.username || "אורח";
+    if (isCurrentUser) {
+      const meTag = document.createElement("span");
+      meTag.className = "me-badge";
+      meTag.textContent = "אני";
+      userCell.appendChild(meTag);
+    }
 
     const gameCell = document.createElement("td");
     gameCell.textContent = GAME_DISPLAY_NAMES[act.game] || act.game || "-";
 
     const detailsCell = document.createElement("td");
-    detailsCell.textContent = act.difficulty || act.details || "-";
+    detailsCell.textContent = formatActivityDetails(act);
 
     const scoreCell = document.createElement("td");
-    scoreCell.textContent = typeof act.score === "number" ? act.score : (act.score || 0);
+    scoreCell.className = "score-cell";
+    scoreCell.textContent = typeof act.score === "number" ? act.score : (act.score ?? "-");
 
     const resultCell = document.createElement("td");
-    resultCell.textContent = act.result || "הושלם";
+    const normalizedResult = normalizeResultText(act.result);
+    const resultBadge = document.createElement("span");
+    resultBadge.className = `result-badge result-${normalizedResult.type}`;
+    resultBadge.textContent = normalizedResult.text;
+    resultCell.appendChild(resultBadge);
 
     const dateCell = document.createElement("td");
+    dateCell.className = "date-cell";
     dateCell.textContent = formatActivityDate(act.date);
 
     row.append(userCell, gameCell, detailsCell, scoreCell, resultCell, dateCell);
@@ -193,26 +232,30 @@ function renderActivitiesSection() {
   });
 }
 
-// אירועי סינון הטבלה והתנתקות
+// אירועי סינון והתנתקות
 document.getElementById("filterAllBtn").addEventListener("click", () => {
-  currentFilter = "all";
+  currentPlayerFilter = "all";
   document.getElementById("filterAllBtn").classList.add("active");
   document.getElementById("filterMineBtn").classList.remove("active");
   renderActivitiesSection();
 });
 
 document.getElementById("filterMineBtn").addEventListener("click", () => {
-  currentFilter = "mine";
+  currentPlayerFilter = "mine";
   document.getElementById("filterMineBtn").classList.add("active");
   document.getElementById("filterAllBtn").classList.remove("active");
   renderActivitiesSection();
 });
 
+document.getElementById("gameFilterSelect").addEventListener("change", (e) => {
+  currentGameFilter = e.target.value;
+  renderActivitiesSection();
+});
+
 document.getElementById("logoutBtn").addEventListener("click", () => {
-  if (typeof clearSessionCookie === "function") {
-    clearSessionCookie();
+  if (typeof clearSessionUsername === "function") {
+    clearSessionUsername();
   }
-  localStorage.removeItem("fswd2_currentUser");
   window.location.href = "../index.html";
 });
 

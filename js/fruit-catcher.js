@@ -4,9 +4,9 @@
  */
 
 const DIFFICULTY_LEVELS = {
-    easy:   { fallSpeed: 3.2, spawnInterval: 1050, hazardChance: 0.15, label: "קל" },
-    medium: { fallSpeed: 5.2, spawnInterval: 700,  hazardChance: 0.25, label: "בינוני" },
-    hard:   { fallSpeed: 7.5, spawnInterval: 450,  hazardChance: 0.32, label: "קשה" }
+    easy: { fallSpeed: 3.2, spawnInterval: 1050, hazardChance: 0.15, label: "קל" },
+    medium: { fallSpeed: 5.2, spawnInterval: 700, hazardChance: 0.25, label: "בינוני" },
+    hard: { fallSpeed: 7.5, spawnInterval: 450, hazardChance: 0.32, label: "קשה" }
 };
 
 // זמני מעבר אוטומטיים בין שלבים (בשניות מתחילת המשחק)
@@ -52,11 +52,10 @@ const highScoreEl = document.getElementById("high-score-display");
 
 function getActivePlayer() {
     if (typeof getCurrentUsername === "function") {
-        const cookieUser = getCurrentUsername();
-        if (cookieUser && cookieUser !== "Guest") return cookieUser;
+        const storedUser = getCurrentUsername();
+        if (storedUser && storedUser !== "Guest") return storedUser;
     }
-    const currentUser = localStorage.getItem("fswd2_currentUser");
-    return currentUser && currentUser.trim() !== "" ? currentUser : "Guest";
+    return "Guest";
 }
 
 function loadHighScore() {
@@ -301,87 +300,19 @@ function handleGameOver(reasonText) {
 
     if (typeof addActivity === "function") {
         addActivity({
-            username: getActivePlayer(),
             game: "FruitCatcher",
-            difficulty: DIFFICULTY_LEVELS[currentDifficulty].label,
+            difficulty: currentDifficulty, // "קל" / "בינוני" / "קשה"
+            details: `רמה: ${currentDifficulty}`,
             score: score,
-            result: isNewRecord ? "New High Score" : "Finished"
+            result: "סיום משחק"
         });
     }
 
     loadHighScore();
-
     document.getElementById("game-over-title").textContent = isNewRecord ? "שיא אישי חדש! 🏆" : "המשחק נגמר!";
     document.getElementById("game-over-message").textContent =
         `${reasonText} הגעת לרמה "${DIFFICULTY_LEVELS[currentDifficulty].label}" וצברת ${score} נקודות.`;
     document.getElementById("game-over-overlay").classList.remove("hidden");
-}
-
-let audioCtx = null;
-function playCatchSound(isBonus) {
-    try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(isBonus ? 780 : 540, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.11);
-    } catch {}
-}
-
-function playLevelUpSound() {
-    try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
-        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
-        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16);
-        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.28);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.29);
-    } catch {}
-}
-
-function playMissSound() {
-    try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(240, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.15);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.16);
-    } catch {}
-}
-
-function playBoomSound() {
-    try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(140, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.26);
-    } catch {}
 }
 
 function setupEventListeners() {
