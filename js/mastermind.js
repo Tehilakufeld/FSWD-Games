@@ -1,5 +1,5 @@
 const COLORS_KIT = ["red", "green", "blue", "yellow", "purple", "orange"];
-const MAX_ATTEPMTS = 2;
+const MAX_ATTEPMTS = 10;
 let currAttempts = 0;
 let code;
 const slots = document.getElementsByClassName("slot");
