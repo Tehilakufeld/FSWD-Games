@@ -94,6 +94,7 @@ function getSessionUsername() {
 
 function clearSessionUsername() {
     clearSessionCookie();
+    localStorage.removeItem(SESSION_USER_KEY);
 }
 
 // Activity data structure: username, game, difficulty/details, score, result, date.
