@@ -1,12 +1,12 @@
 /**
- * משחק 1: סל פירות (Fruit Catcher)
+ * משחק 1: תפיסת אוכל לארנב (Rabbit Food Catcher)
  * כולל תנועת אלמנטים ישירות ב-DOM, עליית רמת קושי אוטומטית לפי זמן שחלף ושמירת תוצאות ב-localStorage.
  */
 
 const DIFFICULTY_LEVELS = {
-    easy:   { fallSpeed: 3.2, spawnInterval: 1050, bombChance: 0.15, label: "קל" },
-    medium: { fallSpeed: 5.2, spawnInterval: 700,  bombChance: 0.25, label: "בינוני" },
-    hard:   { fallSpeed: 7.5, spawnInterval: 450,  bombChance: 0.32, label: "קשה" }
+    easy:   { fallSpeed: 3.2, spawnInterval: 1050, hazardChance: 0.15, label: "קל" },
+    medium: { fallSpeed: 5.2, spawnInterval: 700,  hazardChance: 0.25, label: "בינוני" },
+    hard:   { fallSpeed: 7.5, spawnInterval: 450,  hazardChance: 0.32, label: "קשה" }
 };
 
 // זמני מעבר אוטומטיים בין שלבים (בשניות מתחילת המשחק)
@@ -15,23 +15,24 @@ const HARD_TIME_SECONDS = 45;
 
 // ספי פסילה קבועים
 const MAX_LIVES = 3;
-const MAX_MISSED_FRUITS = 5;
+const MAX_MISSED_FOOD = 5;
 
-const FRUITS_POOL = [
-    { emoji: "🍎", type: "fruit", points: 10 },
-    { emoji: "🍌", type: "fruit", points: 10 },
-    { emoji: "🍓", type: "fruit", points: 10 },
-    { emoji: "🍇", type: "fruit", points: 10 },
-    { emoji: "🍊", type: "fruit", points: 10 },
+// מאגר המאכלים האהובים על הארנב
+const RABBIT_FOOD_POOL = [
+    { emoji: "🥕", type: "food", points: 10 },
+    { emoji: "🥬", type: "food", points: 10 },
+    { emoji: "🍎", type: "food", points: 10 },
+    { emoji: "🥦", type: "food", points: 10 },
+    { emoji: "🍓", type: "food", points: 10 },
     { emoji: "⭐", type: "bonus", points: 25 }
 ];
-const BOMB_ITEM = { emoji: "💣", type: "bomb", points: 0 };
+const FOX_HAZARD = { emoji: "🦊", type: "hazard", points: 0 };
 
 let score = 0;
 let lives = MAX_LIVES;
-let missedFruits = 0;
+let missedFood = 0;
 let elapsedSeconds = 0;
-let basketX = 335;
+let rabbitX = 335;
 let isGameRunning = false;
 let currentDifficulty = "easy";
 let fallingItems = [];
@@ -42,7 +43,7 @@ let animationFrameId = null;
 const keysPressed = { ArrowLeft: false, ArrowRight: false };
 
 const boardEl = document.getElementById("game-board");
-const basketEl = document.getElementById("basket");
+const rabbitEl = document.getElementById("basket");
 const scoreEl = document.getElementById("score-display");
 const livesEl = document.getElementById("lives-display");
 const missedEl = document.getElementById("missed-display");
@@ -75,7 +76,7 @@ function resetGameState() {
     stopGameLoops();
     score = 0;
     lives = MAX_LIVES;
-    missedFruits = 0;
+    missedFood = 0;
     elapsedSeconds = 0;
     currentDifficulty = "easy";
 
@@ -83,9 +84,9 @@ function resetGameState() {
     fallingItems = [];
 
     const boardWidth = boardEl.clientWidth || 750;
-    const basketWidth = basketEl.offsetWidth || 85;
-    basketX = (boardWidth - basketWidth) / 2;
-    basketEl.style.left = `${basketX}px`;
+    const rabbitWidth = rabbitEl.offsetWidth || 85;
+    rabbitX = (boardWidth - rabbitWidth) / 2;
+    rabbitEl.style.left = `${rabbitX}px`;
 
     updateHUD();
     loadHighScore();
@@ -94,7 +95,7 @@ function resetGameState() {
 function updateHUD() {
     scoreEl.textContent = score;
     livesEl.textContent = lives > 0 ? "❤️".repeat(lives) : "💔";
-    missedEl.textContent = `${missedFruits}/${MAX_MISSED_FRUITS}`;
+    missedEl.textContent = `${missedFood}/${MAX_MISSED_FOOD}`;
     difficultyEl.textContent = DIFFICULTY_LEVELS[currentDifficulty].label;
 }
 
@@ -106,9 +107,6 @@ function updateSpawnTimer() {
     spawnTimerId = setInterval(spawnItem, settings.spawnInterval);
 }
 
-/**
- * מעלה את דרגת הקושי אוטומטית ככל שהזמן עובר (קל -> בינוני -> קשה)
- */
 function handleTimeProgression() {
     if (!isGameRunning) return;
     elapsedSeconds++;
@@ -130,7 +128,7 @@ function handleTimeProgression() {
         const levelMsg = currentDifficulty === "medium"
             ? "⬆️ רמה בינונית! קצב מהיר יותר"
             : "🔥 רמה קשה! שיא המהירות!";
-        showFloatingText(levelMsg, centerBoardX, (boardEl.clientHeight || 480) / 2, "#38bdf8");
+        showFloatingText(levelMsg, centerBoardX, (boardEl.clientHeight || 470) / 2, "#0284c7");
     }
 }
 
@@ -166,10 +164,10 @@ function spawnItem() {
     if (!isGameRunning) return;
 
     const settings = DIFFICULTY_LEVELS[currentDifficulty];
-    const isBomb = Math.random() < settings.bombChance;
-    const itemData = isBomb
-        ? BOMB_ITEM
-        : FRUITS_POOL[Math.floor(Math.random() * FRUITS_POOL.length)];
+    const isFox = Math.random() < settings.hazardChance;
+    const itemData = isFox
+        ? FOX_HAZARD
+        : RABBIT_FOOD_POOL[Math.floor(Math.random() * RABBIT_FOOD_POOL.length)];
 
     const itemEl = document.createElement("div");
     itemEl.classList.add("falling-item");
@@ -208,21 +206,21 @@ function gameLoop() {
     if (!isGameRunning) return;
 
     const boardWidth = boardEl.clientWidth || 750;
-    const basketWidth = basketEl.offsetWidth || 85;
-    const basketSpeed = 9;
-    const maxBasketX = boardWidth - basketWidth;
+    const rabbitWidth = rabbitEl.offsetWidth || 85;
+    const rabbitSpeed = 9;
+    const maxRabbitX = boardWidth - rabbitWidth;
 
     if (keysPressed.ArrowLeft) {
-        basketX = Math.max(0, basketX - basketSpeed);
+        rabbitX = Math.max(0, rabbitX - rabbitSpeed);
     }
     if (keysPressed.ArrowRight) {
-        basketX = Math.min(maxBasketX, basketX + basketSpeed);
+        rabbitX = Math.min(maxRabbitX, rabbitX + rabbitSpeed);
     }
-    basketEl.style.left = `${basketX}px`;
+    rabbitEl.style.left = `${rabbitX}px`;
 
     const settings = DIFFICULTY_LEVELS[currentDifficulty];
-    const basketRect = basketEl.getBoundingClientRect();
-    const boardHeight = boardEl.clientHeight || 480;
+    const rabbitRect = rabbitEl.getBoundingClientRect();
+    const boardHeight = boardEl.clientHeight || 470;
 
     for (let i = fallingItems.length - 1; i >= 0; i--) {
         const item = fallingItems[i];
@@ -232,10 +230,10 @@ function gameLoop() {
         const itemRect = item.element.getBoundingClientRect();
 
         const isCaught =
-            itemRect.bottom >= basketRect.top + 10 &&
-            itemRect.top <= basketRect.bottom &&
-            itemRect.right >= basketRect.left + 8 &&
-            itemRect.left <= basketRect.right - 8;
+            itemRect.bottom >= rabbitRect.top + 12 &&
+            itemRect.top <= rabbitRect.bottom &&
+            itemRect.right >= rabbitRect.left + 10 &&
+            itemRect.left <= rabbitRect.right - 10;
 
         if (isCaught) {
             handleItemCaught(item);
@@ -249,8 +247,8 @@ function gameLoop() {
             item.element.remove();
             fallingItems.splice(i, 1);
 
-            if (item.type === "fruit") {
-                handleFruitMissed(item);
+            if (item.type === "food") {
+                handleFoodMissed(item);
                 if (!isGameRunning) return;
             }
         }
@@ -261,37 +259,37 @@ function gameLoop() {
     }
 }
 
-function handleFruitMissed(item) {
-    missedFruits++;
+function handleFoodMissed(item) {
+    missedFood++;
     playMissSound();
-    showFloatingText("הוחמץ!", item.x, (boardEl.clientHeight || 480) - 40, "#fca5a5");
+    showFloatingText("הוחמץ!", item.x, (boardEl.clientHeight || 470) - 40, "#ef4444");
     updateHUD();
 
-    if (missedFruits >= MAX_MISSED_FRUITS) {
-        handleGameOver(`החמצת ${MAX_MISSED_FRUITS} פירות!`);
+    if (missedFood >= MAX_MISSED_FOOD) {
+        handleGameOver(`החמצת ${MAX_MISSED_FOOD} פריטי אוכל!`);
     }
 }
 
 function handleItemCaught(item) {
-    if (item.type === "bomb") {
+    if (item.type === "hazard") {
         lives--;
         playBoomSound();
-        showFloatingText("💥 -1 לב", item.x, (boardEl.clientHeight || 480) - 90, "#ef4444");
+        showFloatingText("🦊 -1 לב", item.x, (boardEl.clientHeight || 470) - 100, "#dc2626");
         boardEl.classList.remove("shake");
         void boardEl.offsetWidth;
         boardEl.classList.add("shake");
         updateHUD();
 
         if (lives <= 0) {
-            handleGameOver("פגעת ב-3 פצצות!");
+            handleGameOver("נתפסת על ידי 3 שועלים!");
         }
     } else {
         score += item.points;
         playCatchSound(item.type === "bonus");
-        showFloatingText(`+${item.points}`, item.x, (boardEl.clientHeight || 480) - 90, "#fef08a");
-        basketEl.classList.remove("catch-anim");
-        void basketEl.offsetWidth;
-        basketEl.classList.add("catch-anim");
+        showFloatingText(`+${item.points}`, item.x, (boardEl.clientHeight || 470) - 100, "#facc15");
+        rabbitEl.classList.remove("catch-anim");
+        void rabbitEl.offsetWidth;
+        rabbitEl.classList.add("catch-anim");
         updateHUD();
     }
 }
@@ -402,9 +400,9 @@ function setupEventListeners() {
     boardEl.addEventListener("mousemove", (e) => {
         if (!isGameRunning) return;
         const rect = boardEl.getBoundingClientRect();
-        const mouseX = e.clientX - rect.left - (basketEl.offsetWidth || 85) / 2;
-        const maxBasketX = (boardEl.clientWidth || 750) - (basketEl.offsetWidth || 85);
-        basketX = Math.max(0, Math.min(maxBasketX, mouseX));
+        const mouseX = e.clientX - rect.left - (rabbitEl.offsetWidth || 85) / 2;
+        const maxRabbitX = (boardEl.clientWidth || 750) - (rabbitEl.offsetWidth || 85);
+        rabbitX = Math.max(0, Math.min(maxRabbitX, mouseX));
     });
 
     document.getElementById("start-game-btn").addEventListener("click", startGame);

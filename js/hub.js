@@ -5,10 +5,10 @@
  */
 
 const GAMES = [
-  {
+{
     id: "fruit-catcher",
-    title: "תפיסת פירות",
-    desc: "משחק תנועה ורמות קושי — תפיסת פירות לסל והתחמקות מפצצות.",
+    title: "תפיסת אוכל לארנב",
+    desc: "משחק תנועה ורמות קושי — עזרו לארנב לתפוס גזרים ולהתחמק משועלים.",
     status: "active",
     url: "fruit-catcher.html"
   },
@@ -31,9 +31,8 @@ const GAMES = [
   { id: "dev-10", title: "מרוץ הארנב", desc: "קפיצה מעל מכשולים ואיסוף גזרים בדרך הביתה.", status: "dev" }
 ];
 
-// מיפוי שמות משחקים לתצוגה ידידותית בעברית בטבלה
 const GAME_DISPLAY_NAMES = {
-  FruitCatcher: "תפיסת פירות 🧺",
+  FruitCatcher: "תפיסת אוכל לארנב 🐰",
   Mastermind: "בול פגיעה 🎯",
   BullsAndCows: "בול פגיעה 🎯"
 };

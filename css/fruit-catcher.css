@@ -117,14 +117,13 @@ body {
     cursor: ew-resize;
 }
 
-/* הסל של השחקן */
+/* הארנב של השחקן */
 .basket {
     position: absolute;
-    bottom: 16px;
+    bottom: 10px;
     left: 335px;
     width: 85px;
-    height: 55px;
-    font-size: 50px;
+    height: 85px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -133,24 +132,31 @@ body {
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
 }
 
-/* אנימציית קפיצה בעת תפיסת פרי */
+.rabbit-player-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* אנימציית קפיצה בעת תפיסת אוכל */
 .basket.catch-anim {
     animation: basketPop 0.25s ease;
 }
 
 @keyframes basketPop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.25); }
-    100% { transform: scale(1); }
+    0% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.18) translateY(-8px); }
+    100% { transform: scale(1) translateY(0); }
 }
 
-/* פירות ופריטים נופלים ב-DOM */
+/* מאכלים ושועלים נופלים ב-DOM */
 .falling-item {
     position: absolute;
     top: -45px;
-    width: 40px;
-    height: 40px;
-    font-size: 34px;
+    width: 42px;
+    height: 42px;
+    font-size: 35px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -159,8 +165,8 @@ body {
 }
 
 @keyframes swayFruit {
-    0%, 100% { transform: rotate(-12deg) scale(1); }
-    50% { transform: rotate(12deg) scale(1.08); }
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(10deg) scale(1.08); }
 }
 
 /* טקסט ניקוד צף */
@@ -179,7 +185,7 @@ body {
     100% { opacity: 0; transform: translateY(-35px); }
 }
 
-/* רעידת לוח בפגיעת פצצה */
+/* רעידת לוח בפגיעת שועל */
 .game-board.shake {
     animation: boardShake 0.35s ease;
 }
@@ -202,7 +208,7 @@ body {
     border: 1px solid #e2d5c1;
 }
 
-/* חלוניות קופצות (Overlays) - תואמות לסגנון בול פגיעה */
+/* חלוניות קופצות (Overlays) */
 .overlay {
     position: fixed;
     inset: 0;
