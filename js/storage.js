@@ -1,10 +1,11 @@
+// Shared storage: users, session state, and game activity records.
 const ACTIVITIES_KEY = "fswd2_activities";
 const USERNAME_KEY = "fswd2_username";
 const SESSION_USER_KEY = "fswd2_currentUser";
 const SESSION_COOKIE_NAME = SESSION_USER_KEY;
 const MAX_AGE_SECONDS= 1800;
 
-//========================= Local Storage Utilities =========================
+// Local Storage helpers. Keys and values use JSON.
 function loadFromStorage(key, fallback = []) {
     const data = localStorage.getItem(key);
     if (data) {
@@ -25,7 +26,7 @@ function saveToStorage(key, data) {
     }
 }
 
-//========================= Manage Cookies =========================
+// Session cookie helpers. Default lifetime is 30 minutes.
 function setSessionCookie(username, maxAgeSeconds = MAX_AGE_SECONDS) {
     document.cookie = `${SESSION_COOKIE_NAME}=${encodeURIComponent(username)}; max-age=${maxAgeSeconds}; path=/; SameSite=Lax`;
     console.log(document.cookie);
@@ -48,7 +49,7 @@ function clearSessionCookie() {
     document.cookie = `${SESSION_COOKIE_NAME}=; max-age=0; path=/; SameSite=Lax`;
 }
 
-//========================= Managing Users =========================
+// User data structure: fullName, username, email, password, failedAttempts, lockUntil, createdAt.
 function saveUsers(users) {
     saveToStorage("fswd2_users", users);
 }
@@ -73,7 +74,7 @@ function findUserByUsername(username) {
     return users.find(user => user.username === username);
 }
 
-//========================= Managing Session =========================
+// Session helpers: cookie is checked first, then localStorage is used as fallback.
 function setSessionUsername(username) {
     if (typeof username !== "string" || username.trim() === "") {
         return;
@@ -95,7 +96,7 @@ function clearSessionUsername() {
     clearSessionCookie();
 }
 
-//========================= Managing Activities =========================
+// Activity data structure: username, game, difficulty/details, score, result, date.
 function addActivity(activity) {
     let newActivity = {
         ...activity,
@@ -103,7 +104,6 @@ function addActivity(activity) {
         date: activity.date ?? new Date().toISOString()
     };
     let activities = loadFromStorage(ACTIVITIES_KEY, []);
-    console.log("Adding activity:", activities);
     activities.push(newActivity);
     saveToStorage(ACTIVITIES_KEY, activities);
 }

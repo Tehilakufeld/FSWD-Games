@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Lobby page: game cards, filters, statistics, and activity history. -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="../media/logo.svg">
 </head>
 <body>
-    <!-- סרגל עליון -->
+    <!-- Top navigation: logo, active user, and logout. -->
     <nav class="top-navbar">
         <div class="brand-area">
             <img src="../media/logo.svg" alt="לוגו האתר" class="site-logo">
@@ -21,7 +22,7 @@
         </div>
     </nav>
 
-    <!-- באנר פתיחה עם דמות הארנב -->
+    <!-- Hero banner: project intro and rabbit image. -->
     <header class="hero-banner">
         <div class="hero-content">
             <span class="hero-tag">הדרך שלי הביתה</span>
@@ -33,12 +34,12 @@
         </div>
     </header>
 
-    <!-- רשת כרטיסיות המשחקים -->
+    <!-- Game cards generated dynamically by hub.js. -->
     <main class="games-section">
         <div id="gamesGrid" class="games-grid"></div>
     </main>
 
-    <!-- לוח תוצאות, שיאים והיסטוריית פעילויות -->
+    <!-- Activity dashboard: filters, personal statistics, and history table. -->
     <section class="history-section">
         <div class="history-header">
             <div>
@@ -52,7 +53,7 @@
                 </div>
                 <select id="gameFilterSelect" class="game-filter-select" aria-label="סינון לפי משחק">
                     <option value="all">כל המשחקים</option>
-                    <option value="FruitCatcher">תפיסת אוכל לארנב</option>
+                    <option value="FruitCatcher">ארוחת גזר</option>
                     <option value="Mastermind">בול פגיעה</option>
                 </select>
             </div>

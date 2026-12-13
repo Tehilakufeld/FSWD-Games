@@ -1,3 +1,4 @@
+// Fruit Catcher game logic: difficulty, movement, collisions, scoring, and results.
 /**
  * משחק 1: תפיסת אוכל לארנב (Rabbit Food Catcher)
  * כולל תנועת אלמנטים ישירות ב-DOM, עליית רמת קושי אוטומטית לפי זמן שחלף ושמירת תוצאות ב-localStorage.
@@ -28,6 +29,7 @@ const RABBIT_FOOD_POOL = [
 ];
 const FOX_HAZARD = { emoji: "🦊", type: "hazard", points: 0 };
 
+// Game state: score, lives, misses, elapsed time, position, and running timers.
 let score = 0;
 let lives = MAX_LIVES;
 let missedFood = 0;
@@ -50,6 +52,7 @@ const missedEl = document.getElementById("missed-display");
 const difficultyEl = document.getElementById("difficulty-display");
 const highScoreEl = document.getElementById("high-score-display");
 
+// Returns the current player name or "Guest".
 function getActivePlayer() {
     if (typeof getCurrentUsername === "function") {
         const storedUser = getCurrentUsername();
@@ -58,6 +61,7 @@ function getActivePlayer() {
     return "Guest";
 }
 
+// Reads and renders the player's best score.
 function loadHighScore() {
     if (typeof loadFromStorage !== "function") return 0;
     const activities = loadFromStorage(ACTIVITIES_KEY, []);
@@ -71,6 +75,7 @@ function loadHighScore() {
     return best;
 }
 
+// Resets state and starts the game at the easiest difficulty.
 function resetGameState() {
     stopGameLoops();
     score = 0;
@@ -91,6 +96,7 @@ function resetGameState() {
     loadHighScore();
 }
 
+// Updates all visible game statistics.
 function updateHUD() {
     scoreEl.textContent = score;
     livesEl.textContent = lives > 0 ? "❤️".repeat(lives) : "💔";
@@ -98,6 +104,7 @@ function updateHUD() {
     difficultyEl.textContent = DIFFICULTY_LEVELS[currentDifficulty].label;
 }
 
+// Restarts item spawning with the current difficulty interval.
 function updateSpawnTimer() {
     if (spawnTimerId) {
         clearInterval(spawnTimerId);
@@ -106,6 +113,7 @@ function updateSpawnTimer() {
     spawnTimerId = setInterval(spawnItem, settings.spawnInterval);
 }
 
+// Advances difficulty based on elapsed game time.
 function handleTimeProgression() {
     if (!isGameRunning) return;
     elapsedSeconds++;
@@ -131,6 +139,7 @@ function handleTimeProgression() {
     }
 }
 
+// Starts timers, spawning, and animation.
 function startGame() {
     resetGameState();
     isGameRunning = true;
@@ -143,6 +152,7 @@ function startGame() {
     animationFrameId = requestAnimationFrame(gameLoop);
 }
 
+// Stops timers and animation without clearing game state.
 function stopGameLoops() {
     isGameRunning = false;
     if (spawnTimerId) {
@@ -159,6 +169,7 @@ function stopGameLoops() {
     }
 }
 
+// Creates a random food, bonus, or hazard item.
 function spawnItem() {
     if (!isGameRunning) return;
 
@@ -189,6 +200,7 @@ function spawnItem() {
     });
 }
 
+// Shows temporary text above the game board.
 function showFloatingText(text, x, y, color) {
     const floatEl = document.createElement("div");
     floatEl.classList.add("floating-text");
@@ -201,6 +213,7 @@ function showFloatingText(text, x, y, color) {
     setTimeout(() => floatEl.remove(), 900);
 }
 
+// Main animation loop: moves the rabbit and checks item collisions.
 function gameLoop() {
     if (!isGameRunning) return;
 
@@ -258,6 +271,7 @@ function gameLoop() {
     }
 }
 
+// Records a missed food item and ends the game at the miss limit.
 function handleFoodMissed(item) {
     missedFood++;
     playMissSound();
@@ -269,6 +283,7 @@ function handleFoodMissed(item) {
     }
 }
 
+// Handles food, bonus, and hazard catches.
 function handleItemCaught(item) {
     if (item.type === "hazard") {
         lives--;
@@ -293,6 +308,7 @@ function handleItemCaught(item) {
     }
 }
 
+// Stops the game and saves the activity result.
 function handleGameOver(reasonText) {
     stopGameLoops();
     const previousBest = loadHighScore();
@@ -315,6 +331,7 @@ function handleGameOver(reasonText) {
     document.getElementById("game-over-overlay").classList.remove("hidden");
 }
 
+// Connects keyboard, mouse, start, restart, and instructions controls.
 function setupEventListeners() {
     document.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {

@@ -1,9 +1,12 @@
+// Mastermind game logic: secret code, guesses, feedback, scoring, and history.
 const COLORS_KIT = ["red", "green", "blue", "yellow", "purple", "orange"];
 const MAX_ATTEPMTS = 2;
+// Runtime state: attempt count, secret code, and guess slots.
 let currAttempts = 0;
 let code;
 const slots = document.getElementsByClassName("slot");
 
+// Creates a four-color random secret code.
 function generateRandomCode() {
     let code = [];
     for (let i = 0; i < 4; i++) {
@@ -13,6 +16,7 @@ function generateRandomCode() {
     return code;
 }
 
+// Removes every color from the current guess.
 function clearGuess() {
     for (let i = 0; i < slots.length; i++) {
         slots[i].removeAttribute("data-color");
@@ -21,6 +25,7 @@ function clearGuess() {
     playClearSound();
 }
 
+// Places the selected color in the next empty slot.
 function chooseColor(event) {
     let selectedColor = event.target.getAttribute("data-color");
     for (let i = 0; i < slots.length; i++) {
@@ -32,6 +37,7 @@ function chooseColor(event) {
     }
     playSelectSound();
 }
+// Removes a color from a guess slot.
 function returnColorToBank(event) {
     let slot = event.target;
     let color = slot.getAttribute("data-color");
@@ -41,6 +47,7 @@ function returnColorToBank(event) {
     }
 }
 
+// Checks a complete guess and ends the game when needed.
 function submitGuess() {
     let guess = [];
 
@@ -62,6 +69,7 @@ function submitGuess() {
 }
 
 
+// Counts exact matches and misplaced matching colors.
 function checkGuess(guess) {
     currAttempts++;
     let correctPosition = 0;
@@ -86,6 +94,7 @@ function checkGuess(guess) {
     return { correctPosition, correctColor, gameWon: false };
 }
 
+// Adds a guess and its feedback pegs to the history.
 function updateGuessHistory(guess, correctPosition, correctColor) {
     let historyContainer = document.getElementById("history");
     let guessElement = document.createElement("div");
@@ -126,11 +135,13 @@ function addHistoryPeg(parent, correctPosition, correctColor) {
     parent.appendChild(feedbackPegs);
 }
 
+// Clears all displayed guess history.
 function restartHistory() {
     let historyContainer = document.getElementById("history");
     historyContainer.innerHTML = "";
 }
 
+// Displays the win/loss result and saves the activity.
 function handleGameOver(gameWon) {
     succsessMassage = "ניחשת את הקוד!";
     failMassage = "לא הצלחת לנחש את הקוד. הקוד היה:";
@@ -154,13 +165,14 @@ function handleGameOver(gameWon) {
     const calculatedScore = gameWon ? (11 - currAttempts) * 10 : 0;
     addActivity({
         game: "Mastermind",
-        details: currAttempts,
+        details: `${currAttempts} נסיונות`,
         score: calculatedScore,
         result: gameWon ? "ניצחון" : "הפסד"
     });
 
     document.getElementById("game-over-overlay").classList.remove("hidden");
 }
+// Connects controls, buttons, and keyboard events.
 function handleEvents() {
     document.getElementById("instructions-button").addEventListener("click", () => {
         document.getElementById("instructions-overlay").classList.remove("hidden");
@@ -193,6 +205,7 @@ function handleEvents() {
 }
 
 
+// Generates a secret code and resets a new round.
 function startGame() {
     console.log("startGame");
     code = generateRandomCode();
@@ -203,6 +216,7 @@ function startGame() {
 }
 
 
+// Initializes controls and opens the instructions for a new page load.
 function init() {
     handleEvents();
     startGame();

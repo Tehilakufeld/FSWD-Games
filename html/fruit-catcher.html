@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Fruit Catcher page: game board, controls, instructions, and results. -->
 <html lang="he" dir="rtl">
 
 <head>
@@ -11,7 +12,7 @@
 </head>
 
 <body>
-    <!-- סרגל עליון: ניווט חזרה, כותרת, נתוני משחק וכפתור הוראות -->
+    <!-- Header and game status: navigation, title, score, lives, and difficulty. -->
     <main class="game-container fruit-container">
         <header class="game-header">
             <a href="hub.html" class="icon-btn back-button" data-tooltip="חזרה לדף הראשי">
@@ -62,10 +63,10 @@
         </section>
     </main>
 
-    <!-- חלונית הוראות קופצת -->
+    <!-- Instructions modal. -->
     <div id="instructions-overlay" class="overlay">
         <div class="modal-card instructions-card">
-            <h2>איך משחקים בתפיסת אוכל לארנב? 🥕</h2>
+            <h2>איך משחקים בארוחת גזר? 🥕</h2>
             <ul class="instructions-list">
                 <li>הזיזו את הארנב ימינה ושמאלה בעזרת <strong>חיצי המקלדת</strong> או <strong>העכבר</strong>.</li>
                 <li>תפסו מאכלים טעימים לארנב (🥕🥬🍎🥦🍓) לקבלת +10 נקודות.</li>
@@ -79,7 +80,7 @@
         </div>
     </div>
 
-    <!-- חלונית סיום משחק -->
+    <!-- Game-over modal with restart and lobby actions. -->
     <div id="game-over-overlay" class="overlay hidden">
         <div class="modal-card">
             <h2 id="game-over-title">המשחק נגמר!</h2>

@@ -1,9 +1,11 @@
+// Authentication logic: login, registration, validation, and account lockout.
 const HUB_URL = "html/hub.html";
 const MAX_FAILED_ATTEMPTS = 3;
 const LOCK_DURATION_MS = 60 * 1000; // 1 minute
 const loginFeedback = document.getElementById("login-feedback");
 const registerFeedback = document.getElementById("register-feedback");
 
+// Updates the visible feedback element for an authentication form.
 function showFeedback(el, message) {
     el.textContent = message;
     el.classList.remove("hidden");
@@ -14,6 +16,7 @@ function hideFeedback(el) {
     el.classList.add("hidden");
 }
 
+// Switches between the login and registration forms.
 function toggleForms() {
    let authForms = document.getElementsByClassName("auth-form");
    for (let i = 0; i < authForms.length; i++) {
@@ -25,6 +28,7 @@ function toggleForms() {
    }
 }
 
+// Validates login, account lockout, password, and starts the user session.
 function handleLoginSubmit(event) {
     event.preventDefault();
     hideFeedback(loginFeedback);
@@ -84,6 +88,7 @@ function handleLoginSubmit(event) {
     window.location.href = HUB_URL;
 }
 
+// Validates registration fields and creates a new user record.
 function handleRegisterSubmit(event) {
     event.preventDefault();
     hideFeedback(registerFeedback);
@@ -142,6 +147,7 @@ function handleRegisterSubmit(event) {
     window.location.href = HUB_URL;
 }
 
+// Connects authentication form events.
 function handleEvents() {
     document.getElementById("show-register-btn").addEventListener("click",toggleForms);
     document.getElementById("show-login-btn").addEventListener("click",toggleForms);
@@ -157,6 +163,7 @@ function handleEvents() {
 }
 
 
+// Redirects an active session or initializes the authentication page.
 function init() {
     if (getCurrentUser()) {
         window.location.href = HUB_URL;

@@ -1,3 +1,4 @@
+// Lobby logic: game cards, filters, personal statistics, and activity table.
 /**
  * עמוד היישומים (Hub):
  * מציג את רשת המשחקים, מזהה את המשתמש המחובר מ-storage.js,
@@ -40,6 +41,7 @@ const GAME_DISPLAY_NAMES = {
 let currentPlayerFilter = "all"; // "all" | "mine"
 let currentGameFilter = "all";   // "all" | "FruitCatcher" | "Mastermind"
 
+// Returns the active username or "Guest".
 function getActiveUsername() {
   if (typeof getCurrentUsername === "function") {
     const storedUser = getCurrentUsername();
@@ -50,11 +52,13 @@ function getActiveUsername() {
   return "אורח";
 }
 
+// Renders the active-user badge.
 function renderUserBadge() {
   const badge = document.getElementById("currentUserBadge");
   badge.textContent = `משתמש: ${getActiveUsername()}`;
 }
 
+// Renders active and development game cards.
 function renderGamesGrid() {
   const grid = document.getElementById("gamesGrid");
   grid.innerHTML = "";
@@ -99,6 +103,7 @@ function renderGamesGrid() {
   });
 }
 
+// Formats a stored activity date for the Hebrew table.
 function formatActivityDate(isoString) {
   if (!isoString) return "-";
   const date = new Date(isoString);
@@ -112,6 +117,7 @@ function formatActivityDate(isoString) {
   });
 }
 
+// Formats difficulty, attempts, or custom activity details.
 function formatActivityDetails(act) {
   if (act.details) return act.details;
   if (act.difficulty) return `רמה: ${act.difficulty}`;
@@ -119,6 +125,7 @@ function formatActivityDetails(act) {
   return "-";
 }
 
+// Converts stored result values into badge text and style.
 function normalizeResultText(result) {
   if (!result) return { text: "הושלם", type: "neutral" };
   const val = String(result).toLowerCase();
@@ -131,6 +138,7 @@ function normalizeResultText(result) {
   return { text: result, type: "neutral" };
 }
 
+// Applies player/game filters and renders statistics and activity rows.
 function renderActivitiesSection() {
   const tableBody = document.getElementById("activitiesTableBody");
   const rawActivities = typeof loadFromStorage === "function"

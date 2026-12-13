@@ -1,5 +1,7 @@
+// Shared Web Audio helpers and sound presets for all games.
 let audioCtx = null;
 
+// Gets or resumes the shared browser audio context.
 function getAudioContext() {
     if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -13,6 +15,7 @@ function getAudioContext() {
     return audioCtx;
 }
 
+// Plays a tone with frequency, duration, type, volume, and delay.
 function playTone(freq, duration = 0.08, type = "sine", volume = 0.08, delay = 0) {
     try {
         const ctx = getAudioContext();

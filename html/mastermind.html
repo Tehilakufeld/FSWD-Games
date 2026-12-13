@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Mastermind page: guess history, color selection, and game results. -->
 <html lang="he" dir="rtl">
 
 <head>
@@ -42,6 +43,7 @@
                 </button>
             </div>
         </header>
+        <!-- Instructions modal. -->
         <section id="instructions-overlay" class="overlay hidden">
             <div class="modal-card instructions-card">
                 <h2>איך משחקים? 🥕</h2>
@@ -63,7 +65,7 @@
 
         </section>
 
-        <!-- שורת הניחוש הנוכחי -->
+        <!-- Current guess: four selectable slots. -->
         <section class="guess">
             <div id="current-guess" class="guess-slots">
                 <button type="button" class="slot" data-index="0"></button>
@@ -73,7 +75,7 @@
             </div>
         </section>
 
-        <!-- קופת הצבעים לבחירה -->
+        <!-- Color bank and guess controls. -->
         <section id="colors-bank" class="bank">
             <div class="colors-bank">
                 <button type="button" class="color-btn" data-color="red"></button>
@@ -91,7 +93,7 @@
         </section>
 
 
-        <!-- פאנל סיכום משחק. ניצחון/הפסד -->
+        <!-- Game-over modal: result, secret code, and actions. -->
         <section id="game-over-overlay" class="overlay hidden">
             <div class="modal-card">
                 <h2 id="game-over-title">aa</h2>
