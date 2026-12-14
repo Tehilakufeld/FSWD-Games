@@ -1,6 +1,6 @@
 // Mastermind game logic: secret code, guesses, feedback, scoring, and history.
 const COLORS_KIT = ["red", "green", "blue", "yellow", "purple", "orange"];
-const MAX_ATTEPMTS = 2;
+const MAX_ATTEPMTS = 10;
 // Runtime state: attempt count, secret code, and guess slots.
 let currAttempts = 0;
 let code;
